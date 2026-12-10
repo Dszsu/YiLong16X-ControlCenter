@@ -1,0 +1,43 @@
+Source: yilong16x-control-center
+Section: utils
+Priority: optional
+Maintainer: YiLong 16X Open Source Contributors <dev@yilong16x.local>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-dkms,
+ cmake (>= 3.24),
+ ninja-build,
+ cargo,
+ rustc,
+ qt6-base-dev,
+ qt6-declarative-dev
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: yl16x-wmi-dkms
+Architecture: all
+Section: kernel
+Depends: ${misc:Depends}
+Recommends: linux-headers-generic | linux-headers-amd64
+Description: Mechrevo YiLong 16X ACPI WMI / EC kernel driver (DKMS)
+ Kernel module (yl16x_wmi) for Mechrevo YiLong 16X BYD ACPI WMI interface.
+ Exposes standard Linux platform_profile, hwmon sensors, firmware WMI hotkeys,
+ and EC sysfs attributes with non-root udev access rules.
+
+Package: yilong16x-control-center
+Architecture: amd64
+Depends:
+ yl16x-wmi-dkms (= ${source:Version}),
+ ${shlibs:Depends},
+ ${misc:Depends},
+ qml6-module-qtquick,
+ qml6-module-qtquick-controls,
+ qml6-module-qtquick-layouts,
+ qml6-module-qtquick-shapes,
+ qml6-module-qtquick-effects,
+ qml6-module-qtquick-templates,
+ qml6-module-qtquick-window
+Description: Mechrevo YiLong 16X Control Center (Rust FFI + Qt 6 MD3 GUI)
+ Native hardware control center for Mechrevo YiLong 16X supporting performance
+ modes, 10-step custom fan curves, CPU power/TjMax limits, BYD N16 RGB keyboard
+ lighting via hidraw, NVIDIA NVML telemetry, MUX switching, and battery health.

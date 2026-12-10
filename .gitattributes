@@ -1,0 +1,6 @@
+* text=auto
+debian/** text eol=lf
+kernel/** text eol=lf
+linux/** text eol=lf
+*.sh text eol=lf
+Makefile text eol=lf

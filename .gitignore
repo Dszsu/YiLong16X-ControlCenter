@@ -1,0 +1,39 @@
+# Local technical notes (excluded from repository)
+/docs/
+
+# Local cargo mirror config
+/.cargo/config.toml
+
+# Build & packaging outputs
+/target/
+/build-qt/
+/build-qt-linux/
+/dist/
+/debian/.debhelper/
+/debian/files
+/debian/*.debhelper*
+/debian/*.substvars
+/debian/tmp/
+/debian/yl16x-wmi-dkms/
+/debian/yilong16x-control-center/
+
+# Unused legacy prototypes
+/crates/gui/
+/gui-qt/qml/components/
+
+# Logs, binaries & OS clutter
+*.log
+**/*.rs.bk
+*.pdb
+*.msi
+*.deb
+*.exe
+*.dll
+*.so
+*.ko
+*.o
+*.mod*
+*.order
+*.symvers
+.DS_Store
+Thumbs.db
