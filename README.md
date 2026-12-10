@@ -1,5 +1,10 @@
 # 翼龙 16X 控制中心（YiLong 16X Control Center）
 
+> [!WARNING]
+> **项目仍在积极开发中（Work in Progress）**：当前尚未发布正式 Release 版本，界面、功能与打包方式仍在持续迭代完善中。
+> - **Windows**：核心功能与 Qt 6 界面已完成真机实测，`.msi` 打包配置待进一步完善。
+> - **Linux**：内核 DKMS 驱动、Rust 后端与 `.deb` 打包配置已完成代码编写，仍待实机完整测试与微调。
+
 面向 **机械革命 · 翼龙 16X** 系列笔记本的开源跨平台硬件控制中心，支持 **Windows** 与 **Linux**。
 
 基于 **Rust 原生动态库**（零子进程开销）+ **Qt 6 Material Design 3** 界面构建，兼顾极低资源占用（300 Hz 屏前台稳态待机 CPU < 1%，最小化自动暂停轮询）与现代化多彩 Material You 视觉体验；在 Linux 端通过 DKMS 内核模块原生融入桌面电源模式与传感器生态。
